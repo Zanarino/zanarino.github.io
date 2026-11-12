@@ -1,0 +1,61 @@
+---
+/**
+ * Janela "atualizacoes.txt": mostra as entradas mais recentes
+ * do diário de bordo de TODOS os projetos, juntas e por data.
+ *
+ * Para adicionar uma atualização, edite o campo `diario` do
+ * projeto em src/content/projetos/ — ela aparece aqui sozinha.
+ */
+import JanelaRetro from '../ui/JanelaRetro.astro';
+import { atualizacoesRecentes, formatarData, type Projeto } from '../../lib/projetos';
+
+interface Props {
+  projetos: Projeto[];
+}
+
+const itens = atualizacoesRecentes(Astro.props.projetos, 4);
+---
+
+<JanelaRetro titulo="atualizacoes.txt" icone="notas" id="atualizacoes" rotulo="Atualizações recentes">
+  <ol class="log">
+    {
+      itens.map((item) => (
+        <li>
+          <span class="log__data">[{formatarData(item.data)}]</span>{' '}
+          <a href={`/projetos/${item.id}/`}>{item.projeto.toLowerCase()}</a>: {item.texto}
+        </li>
+      ))
+    }
+    {itens.length === 0 && <li class="log__vazio">nenhuma atualização ainda</li>}
+    <li class="log__vazio">&gt; <span class="cursor-piscando">█</span></li>
+  </ol>
+</JanelaRetro>
+
+<style>
+  .log {
+    margin: 0;
+    padding: 18px 20px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--fonte-codigo);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .log a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .log a:hover {
+    color: var(--cor-destaque);
+    text-decoration: underline;
+  }
+  .log__data {
+    color: var(--cor-destaque);
+  }
+  .log__vazio {
+    color: #6b6b76;
+  }
+</style>

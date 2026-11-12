@@ -1,0 +1,8 @@
+# Gerados automaticamente — não vão para o GitHub
+node_modules/
+dist/
+.astro/
+
+# Sistema
+.DS_Store
+.env

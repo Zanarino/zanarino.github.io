@@ -1,0 +1,42 @@
+---
+/** Página mostrada quando alguém acessa um endereço que não existe. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JanelaRetro from '../components/ui/JanelaRetro.astro';
+---
+
+<BaseLayout titulo="Página não encontrada">
+  <div class="erro">
+    <JanelaRetro titulo="erro.exe" icone="ampulheta">
+      <div class="erro__corpo">
+        <p class="erro__codigo">404</p>
+        <p>Essa página não existe (ou ainda está no forno).</p>
+        <a href="/">voltar para o início</a>
+      </div>
+    </JanelaRetro>
+  </div>
+</BaseLayout>
+
+<style>
+  .erro {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .erro__corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .erro__codigo {
+    font-family: var(--fonte-pixel);
+    font-size: 56px;
+    color: var(--cor-destaque);
+  }
+  .erro__corpo a {
+    font-family: var(--fonte-terminal);
+    font-size: 22px;
+  }
+</style>

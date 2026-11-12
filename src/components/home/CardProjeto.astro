@@ -1,0 +1,78 @@
+---
+/**
+ * Card grande de um projeto (usado em "Em destaque").
+ * Mostra: ícone grande, nome, status, descrição e link.
+ */
+import PixelIcon from '../ui/PixelIcon.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import { FUNDOS } from '../../lib/icones';
+import type { Projeto } from '../../lib/projetos';
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { projeto } = Astro.props;
+const { titulo, descricao, status, icone } = projeto.data;
+---
+
+<article class="card">
+  <div class="card__capa" style={`background: ${FUNDOS[icone]}`}>
+    <PixelIcon nome={icone} tamanho={104} />
+  </div>
+  <div class="card__topo">
+    <h3>{titulo}</h3>
+    <StatusBadge status={status} />
+  </div>
+  <p class="card__descricao">{descricao}</p>
+  <a class="card__link" href={`/projetos/${projeto.id}/`}>
+    Ver projeto <span aria-hidden="true">→</span><span class="so-leitor-de-tela">: {titulo}</span>
+  </a>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+  }
+
+  .card__capa {
+    height: 190px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h3 {
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .card__descricao {
+    flex-grow: 1;
+    font-size: 15px;
+    color: var(--cor-texto-suave);
+  }
+
+  .card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+</style>

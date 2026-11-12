@@ -1,0 +1,42 @@
+---
+/**
+ * Seção "Em destaque": cards dos projetos com `destaque: true`.
+ */
+import CardProjeto from './CardProjeto.astro';
+import type { Projeto } from '../../lib/projetos';
+
+interface Props {
+  projetos: Projeto[];
+}
+
+const destaques = Astro.props.projetos.filter((p) => p.data.destaque);
+---
+
+{
+  destaques.length > 0 && (
+    <section class="destaques" aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">Em destaque</h2>
+      <div class="destaques__grade">
+        {destaques.map((projeto) => (
+          <CardProjeto projeto={projeto} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .destaques {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .destaques__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+  }
+</style>

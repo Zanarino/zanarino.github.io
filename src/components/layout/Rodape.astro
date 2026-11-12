@@ -1,0 +1,26 @@
+---
+/** Rodapé com o ano atualizado automaticamente. */
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape container">
+  <span>© {ano} Rafael</span>
+  <span class="rodape__assinatura">feito no Brasil, do zero ★</span>
+</footer>
+
+<style>
+  .rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 24px;
+    border-top: 1px solid #dcdce0;
+    font-size: 14px;
+    color: var(--cor-texto-fraco);
+  }
+  .rodape__assinatura {
+    font-family: var(--fonte-terminal);
+    font-size: 20px;
+  }
+</style>

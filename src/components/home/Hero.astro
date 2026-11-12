@@ -1,0 +1,104 @@
+---
+/**
+ * Topo da página inicial:
+ *   esquerda → barra de carregamento, título, texto e botões
+ *   direita  → janela de atualizações
+ * Os textos ficam em src/data/site.ts.
+ */
+import BarraCarregamento from './BarraCarregamento.astro';
+import Atualizacoes from './Atualizacoes.astro';
+import { site } from '../../data/site';
+import type { Projeto } from '../../lib/projetos';
+
+interface Props {
+  projetos: Projeto[];
+}
+---
+
+<section class="hero">
+  <div class="hero__texto">
+    <BarraCarregamento />
+    <h1>{site.hero.titulo}<span class="hero__cursor cursor-piscando">_</span></h1>
+    <p class="hero__descricao">{site.hero.texto}</p>
+    <div class="hero__botoes">
+      <a href="#projetos" class="botao botao--escuro">Ver projetos</a>
+      <a href={`mailto:${site.contato.email}`} class="botao botao--claro">Falar comigo</a>
+    </div>
+  </div>
+
+  <div class="hero__janela">
+    <Atualizacoes projetos={Astro.props.projetos} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero__texto {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero__janela {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.2vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .hero__cursor {
+    color: var(--cor-destaque);
+  }
+
+  .hero__descricao {
+    max-width: 540px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--cor-texto-suave);
+  }
+
+  .hero__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .botao--escuro {
+    background: var(--cor-texto);
+    color: #fff;
+  }
+  .botao--escuro:hover {
+    background: var(--cor-destaque);
+    color: #fff;
+  }
+  .botao--claro {
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid #dcdce0;
+  }
+  .botao--claro:hover {
+    border-color: var(--cor-texto);
+    color: var(--cor-texto);
+  }
+</style>

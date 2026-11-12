@@ -1,0 +1,189 @@
+---
+/**
+ * Janela "Meus projetos": lista TODOS os projetos com botões de filtro
+ * (Todos, Prontos, Em construção, Ideias).
+ *
+ * Como o filtro funciona: cada linha tem `data-status`. Ao clicar num
+ * botão, o script no fim do arquivo esconde as linhas de outro status.
+ * Sem JavaScript, todas as linhas continuam aparecendo.
+ */
+import JanelaRetro from '../ui/JanelaRetro.astro';
+import PixelIcon from '../ui/PixelIcon.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import { FUNDOS } from '../../lib/icones';
+import { FILTROS, type Projeto } from '../../lib/projetos';
+
+interface Props {
+  projetos: Projeto[];
+}
+
+const { projetos } = Astro.props;
+
+// Quantos projetos existem em cada filtro (o número ao lado do botão)
+const contar = (id: string) =>
+  id === 'todos' ? projetos.length : projetos.filter((p) => p.data.status === id).length;
+---
+
+<JanelaRetro titulo="Meus projetos" icone="pasta" id="projetos">
+  <div class="filtros" role="group" aria-label="Filtrar projetos">
+    {
+      FILTROS.map((filtro) => (
+        <button type="button" data-filtro={filtro.id} aria-pressed={filtro.id === 'todos' ? 'true' : 'false'}>
+          {filtro.rotulo} <span class="filtros__contagem">{contar(filtro.id)}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="lista">
+    {
+      projetos.map((projeto) => (
+        <li data-status={projeto.data.status}>
+          <a href={`/projetos/${projeto.id}/`} class="linha">
+            <span class="linha__icone" style={`background: ${FUNDOS[projeto.data.icone]}`}>
+              <PixelIcon nome={projeto.data.icone} tamanho={26} />
+            </span>
+            <span class="linha__texto">
+              <strong>{projeto.data.titulo}</strong>
+              <span>{projeto.data.resumo}</span>
+            </span>
+            <span class="linha__tags">{projeto.data.tags.join(' · ')}</span>
+            <StatusBadge status={projeto.data.status} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Aparece quando o filtro escolhido não tem nenhum projeto -->
+  <div class="vazio" data-vazio hidden>
+    <PixelIcon nome="ampulheta" tamanho={40} />
+    <span>nada aqui ainda... em breve</span>
+  </div>
+</JanelaRetro>
+
+<script>
+  // Roda no navegador do visitante
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const linhas = document.querySelectorAll<HTMLElement>('[data-status]');
+  const vazio = document.querySelector<HTMLElement>('[data-vazio]');
+
+  botoes.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const filtro = botao.dataset.filtro;
+
+      // Marca o botão clicado como ativo
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+
+      // Mostra só as linhas do status escolhido
+      let visiveis = 0;
+      linhas.forEach((linha) => {
+        const aparece = filtro === 'todos' || linha.dataset.status === filtro;
+        linha.hidden = !aparece;
+        if (aparece) visiveis++;
+      });
+
+      // Mensagem de "nada aqui" quando o filtro está vazio
+      if (vazio) vazio.hidden = visiveis > 0;
+    });
+  });
+</script>
+
+<style>
+  /* Barra de botões de filtro */
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #f4f4f0;
+    border-bottom: 1.5px solid var(--cor-borda-forte);
+  }
+  .filtros button {
+    min-height: 44px;
+    padding: 0 16px;
+    font: 500 14px var(--fonte-texto);
+    color: var(--cor-texto);
+    background: var(--cor-superficie);
+    border: 1.5px solid var(--cor-borda-forte);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .filtros button[aria-pressed='true'] {
+    background: var(--cor-texto);
+    color: #fff;
+  }
+  .filtros__contagem {
+    font-family: var(--fonte-pixel);
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  /* Lista de projetos */
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lista li + li {
+    border-top: 1px solid #e4e4df;
+  }
+
+  .linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .linha:hover {
+    background: #f8f8f6;
+    color: var(--cor-texto);
+  }
+
+  .linha__icone {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .linha__texto {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .linha__texto strong {
+    font-size: 16px;
+  }
+  .linha__texto span,
+  .linha__tags {
+    font-size: 14px;
+    color: var(--cor-texto-fraco);
+  }
+  .linha__tags {
+    font-size: 13px;
+  }
+
+  /* Estado vazio */
+  .vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 36px 18px;
+    text-align: center;
+    font-family: var(--fonte-terminal);
+    font-size: 22px;
+    color: var(--cor-texto-fraco);
+  }
+  .vazio[hidden] {
+    display: none;
+  }
+</style>

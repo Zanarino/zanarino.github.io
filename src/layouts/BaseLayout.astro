@@ -1,0 +1,59 @@
+---
+/**
+ * Molde comum a todas as páginas: <head>, fontes, cabeçalho e rodapé.
+ * Cada página só precisa preencher o miolo.
+ *
+ * Uso:
+ *   <BaseLayout titulo="Nome da página" descricao="...">
+ *     ...conteúdo...
+ *   </BaseLayout>
+ */
+import '../styles/global.css';
+import Cabecalho from '../components/layout/Cabecalho.astro';
+import Rodape from '../components/layout/Rodape.astro';
+import { site } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const { titulo, descricao = site.descricao } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} — ${site.titulo}` : site.titulo;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fontes do Google: Inter (texto), Space Grotesk (títulos), Silkscreen e VT323 (pixeladas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen&family=Space+Grotesk:wght@500;700&family=VT323&display=swap"
+    />
+  </head>
+  <body>
+    <Cabecalho />
+    <main class="container conteudo">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>
+
+<style>
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+</style>

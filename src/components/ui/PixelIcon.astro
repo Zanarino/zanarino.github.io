@@ -1,0 +1,29 @@
+---
+/**
+ * Mostra um ícone em pixel art.
+ *
+ * Uso:  <PixelIcon nome="lupa" tamanho={32} />
+ * Os desenhos ficam em src/lib/icones.ts.
+ */
+import { DESENHOS, type NomeIcone } from '../../lib/icones';
+
+interface Props {
+  nome: NomeIcone;
+  tamanho?: number;
+  /** Texto para leitores de tela. Sem ele, o ícone é tratado como decoração. */
+  rotulo?: string;
+}
+
+const { nome, tamanho = 24, rotulo } = Astro.props;
+---
+
+<svg
+  width={tamanho}
+  height={tamanho}
+  viewBox="0 0 16 16"
+  shape-rendering="crispEdges"
+  role={rotulo ? 'img' : undefined}
+  aria-label={rotulo}
+  aria-hidden={rotulo ? undefined : 'true'}
+  set:html={DESENHOS[nome]}
+/>

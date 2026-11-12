@@ -1,0 +1,56 @@
+---
+/**
+ * "> carregando projetos... ████░░░░░░ 40%"
+ *
+ * A barra enche sozinha ao abrir a página e termina em
+ * "projetos carregados". Sem JavaScript (ou para quem prefere menos
+ * animação), já aparece completa.
+ */
+const BLOCOS = 10; // quantos quadradinhos a barra tem
+---
+
+<p class="carregando" data-barra-carregamento>
+  &gt; <span data-texto>projetos carregados</span>{' '}
+  <span class="carregando__barra"><span data-barra>{'█'.repeat(BLOCOS)}</span>{' '}<span data-porcentagem>100</span>%</span>
+</p>
+
+<script>
+  // Roda no navegador do visitante
+  const BLOCOS = 10;
+  const VELOCIDADE_MS = 180; // tempo entre cada quadradinho
+
+  const el = document.querySelector<HTMLElement>('[data-barra-carregamento]');
+  const prefereMenosAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (el && !prefereMenosAnimacao) {
+    const texto = el.querySelector('[data-texto]')!;
+    const barra = el.querySelector('[data-barra]')!;
+    const porcentagem = el.querySelector('[data-porcentagem]')!;
+
+    let passo = 0;
+    const desenhar = () => {
+      barra.textContent = '█'.repeat(passo) + '░'.repeat(BLOCOS - passo);
+      porcentagem.textContent = String(passo * 10);
+      texto.textContent = passo >= BLOCOS ? 'projetos carregados' : 'carregando projetos...';
+    };
+
+    desenhar();
+    const timer = setInterval(() => {
+      passo++;
+      desenhar();
+      if (passo >= BLOCOS) clearInterval(timer);
+    }, VELOCIDADE_MS);
+  }
+</script>
+
+<style>
+  .carregando {
+    font-family: var(--fonte-terminal);
+    font-size: clamp(20px, 5vw, 24px);
+    color: var(--cor-destaque);
+  }
+  /* Barra e porcentagem nunca se separam; no celular, descem juntas */
+  .carregando__barra {
+    white-space: nowrap;
+  }
+</style>

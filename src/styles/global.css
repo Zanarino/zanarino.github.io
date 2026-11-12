@@ -1,0 +1,131 @@
+/*
+ * Estilos globais do site.
+ *
+ * 1. TOKENS — cores, fontes e medidas usadas em todo o site.
+ *    Quer trocar a cor azul? Mude --cor-destaque aqui e o site inteiro muda.
+ * 2. BASE — regras gerais (corpo da página, links, títulos).
+ * 3. UTILITÁRIOS — classes pequenas reaproveitadas em vários lugares.
+ *
+ * O estilo específico de cada parte fica dentro do próprio componente
+ * (em src/components), na tag <style> no fim de cada arquivo.
+ */
+
+/* ---------- 1. TOKENS ---------- */
+:root {
+  /* Cores */
+  --cor-fundo: #f5f5f5;
+  --cor-superficie: #ffffff;   /* cards e janelas */
+  --cor-texto: #111114;
+  --cor-texto-suave: #4a4a55;
+  --cor-texto-fraco: #55555f;
+  --cor-borda: #e2e2e6;
+  --cor-borda-forte: #111114;  /* contorno das janelas retrô */
+  --cor-destaque: #2348e0;     /* azul principal */
+  --cor-destaque-hover: #122a94;
+  --cor-barra-janela: #ededea; /* fundo da barra de filtros e botões da janela */
+
+  /* Cores dos status */
+  --status-pronto-fundo: #ddf5e3;
+  --status-pronto-texto: #14532d;
+  --status-construcao-fundo: #fff1cc;
+  --status-construcao-texto: #6a4200;
+  --status-ideia-fundo: #eeeef1;
+  --status-ideia-texto: #3b3b44;
+
+  /* Fontes */
+  --fonte-texto: 'Inter', system-ui, sans-serif;        /* textos corridos */
+  --fonte-titulo: 'Space Grotesk', system-ui, sans-serif; /* títulos */
+  --fonte-pixel: 'Silkscreen', monospace;               /* rótulos pixelados */
+  --fonte-terminal: 'VT323', monospace;                 /* barra de carregamento, links */
+  --fonte-codigo: 'Courier New', monospace;             /* texto da janela de atualizações */
+
+  /* Medidas */
+  --largura-max: 1120px;
+  --raio-card: 20px;
+  --raio-janela: 12px;
+  --sombra-janela: 6px 6px 0 var(--cor-borda-forte);
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--cor-destaque);
+}
+a:hover {
+  color: var(--cor-destaque-hover);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Contorno visível ao navegar pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. UTILITÁRIOS ---------- */
+
+/* Centraliza o conteúdo com largura máxima */
+.container {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+/* Texto lido por leitores de tela, mas invisível na tela */
+.so-leitor-de-tela {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Cursor piscando "_" e "█" */
+.cursor-piscando {
+  animation: piscar 1s steps(1) infinite;
+}
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-piscando {
+    animation: none;
+  }
+}

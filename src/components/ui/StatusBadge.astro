@@ -1,0 +1,38 @@
+---
+/**
+ * Etiqueta de status: "pronto", "em construção" ou "ideia".
+ * As cores ficam em src/styles/global.css (--status-...).
+ */
+import { ROTULO_STATUS, type Status } from '../../lib/projetos';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={['status', `status--${status}`]}>{ROTULO_STATUS[status]}</span>
+
+<style>
+  .status {
+    flex-shrink: 0;
+    font-family: var(--fonte-pixel);
+    font-size: 10px;
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .status--pronto {
+    background: var(--status-pronto-fundo);
+    color: var(--status-pronto-texto);
+  }
+  .status--construcao {
+    background: var(--status-construcao-fundo);
+    color: var(--status-construcao-texto);
+  }
+  .status--ideia {
+    background: var(--status-ideia-fundo);
+    color: var(--status-ideia-texto);
+  }
+</style>

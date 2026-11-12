@@ -1,0 +1,78 @@
+---
+/**
+ * Janela no estilo "programa dos anos 2000": barra azul com título,
+ * ícone e os três botõezinhos (minimizar, maximizar, fechar — só decoração).
+ *
+ * Uso:
+ *   <JanelaRetro titulo="atualizacoes.txt" icone="notas">
+ *     ...conteúdo da janela...
+ *   </JanelaRetro>
+ */
+import PixelIcon from './PixelIcon.astro';
+import type { NomeIcone } from '../../lib/icones';
+
+interface Props {
+  titulo: string;
+  icone: NomeIcone;
+  id?: string;
+  /** Nome da janela para leitores de tela */
+  rotulo?: string;
+}
+
+const { titulo, icone, id, rotulo } = Astro.props;
+---
+
+<section class="janela" id={id} aria-label={rotulo ?? titulo}>
+  <div class="janela__barra">
+    <span class="janela__titulo">
+      <PixelIcon nome={icone} tamanho={16} />
+      {titulo}
+    </span>
+    <span class="janela__botoes" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .janela {
+    background: var(--cor-superficie);
+    border: 1.5px solid var(--cor-borda-forte);
+    border-radius: var(--raio-janela);
+    box-shadow: var(--sombra-janela);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .janela__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    background: var(--cor-destaque);
+    color: #fff;
+    border-bottom: 1.5px solid var(--cor-borda-forte);
+  }
+
+  .janela__titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fonte-pixel);
+    font-size: 12px;
+  }
+
+  .janela__botoes {
+    display: flex;
+    gap: 4px;
+  }
+  .janela__botoes span {
+    width: 16px;
+    height: 16px;
+    background: var(--cor-barra-janela);
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: 3px;
+  }
+</style>

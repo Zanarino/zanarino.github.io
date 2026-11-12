@@ -1,0 +1,91 @@
+---
+/**
+ * Seção "Quem faz": foto, texto e links de contato.
+ * Textos e links ficam em src/data/site.ts.
+ */
+import { site } from '../../data/site';
+
+const { sobre, contato } = site;
+
+const links = [
+  { texto: 'github', href: contato.github },
+  { texto: 'linkedin', href: contato.linkedin },
+  { texto: 'e-mail', href: `mailto:${contato.email}` },
+];
+---
+
+<section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+  {
+    sobre.foto ? (
+      <img class="sobre__foto" src={sobre.foto} alt="Foto do Rafael" width="140" height="140" />
+    ) : (
+      <div class="sobre__foto sobre__foto--vazia" aria-hidden="true">[sua foto]</div>
+    )
+  }
+
+  <div class="sobre__texto">
+    <h2 id="titulo-sobre">Quem faz</h2>
+    <p>{sobre.texto}</p>
+    <div class="sobre__links">
+      {links.map((link) => <a href={link.href}>{link.texto}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px;
+    padding: 36px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 24px;
+  }
+
+  .sobre__foto {
+    flex: 0 0 140px;
+    height: 140px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+  .sobre__foto--vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeef1;
+    font-family: var(--fonte-pixel);
+    font-size: 11px;
+    color: var(--cor-texto-fraco);
+  }
+
+  .sobre__texto {
+    flex: 999 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .sobre__texto p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cor-texto-suave);
+  }
+
+  /* Links de contato em fonte pixelada */
+  .sobre__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: var(--fonte-terminal);
+    font-size: 24px;
+  }
+  .sobre__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
