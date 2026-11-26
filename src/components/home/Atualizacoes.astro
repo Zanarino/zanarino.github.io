@@ -7,27 +7,32 @@
  * projeto em src/content/projetos/ — ela aparece aqui sozinha.
  */
 import JanelaRetro from '../ui/JanelaRetro.astro';
+import { textos } from '../../i18n/interface';
+import { urlProjeto, type Idioma } from '../../i18n/idiomas';
 import { atualizacoesRecentes, formatarData, type Projeto } from '../../lib/projetos';
 
 interface Props {
   projetos: Projeto[];
+  lang: Idioma;
 }
 
-const itens = atualizacoesRecentes(Astro.props.projetos, 4);
+const { projetos, lang } = Astro.props;
+const t = textos(lang);
+const itens = atualizacoesRecentes(projetos, 4);
 ---
 
-<JanelaRetro titulo="atualizacoes.txt" icone="notas" id="atualizacoes" rotulo="Atualizações recentes">
+<JanelaRetro titulo={t.janelaAtualizacoes} icone="notas" id="atualizacoes" rotulo={t.atualizacoesRecentes}>
   <ol class="log">
     {
       itens.map((item) => (
         <li>
-          <span class="log__data">[{formatarData(item.data)}]</span>{' '}
-          <a href={`/projetos/${item.id}/`}>{item.projeto.toLowerCase()}</a>: {item.texto}
+          <span class="log__data">[{formatarData(item.data, lang)}]</span>{' '}
+          <a href={urlProjeto(lang, item.slug)}>{item.projeto.toLowerCase()}</a>: {item.texto}
         </li>
       ))
     }
-    {itens.length === 0 && <li class="log__vazio">nenhuma atualização ainda</li>}
-    <li class="log__vazio">&gt; <span class="cursor-piscando">█</span></li>
+    {itens.length === 0 && <li class="log__vazio">{t.semAtualizacoes}</li>}
+    <li class="log__vazio" aria-hidden="true">&gt; <span class="cursor-piscando">█</span></li>
   </ol>
 </JanelaRetro>
 

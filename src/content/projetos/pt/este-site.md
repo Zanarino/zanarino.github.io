@@ -10,6 +10,8 @@ tags: [Astro, HTML, CSS]
 diario:
   - data: 2026-11-12
     texto: layout aprovado e primeira versão do código
+  - data: 2026-11-26
+    texto: versão do site em inglês
 ---
 
 ## A ideia
@@ -22,4 +24,4 @@ Base limpa e moderna, com detalhes dos anos 2000: ícones em pixel art, fontes p
 
 ## Como foi feito
 
-Astro, HTML e CSS puro. Cada projeto é um arquivo de texto (Markdown), então adicionar um projeto novo não exige mexer no código.
+Astro, HTML e CSS puro. Cada projeto é um arquivo de texto (Markdown), então adicionar um projeto novo não exige mexer no código. O site é bilíngue: português em `/` e inglês em `/en/`.

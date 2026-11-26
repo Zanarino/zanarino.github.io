@@ -1,10 +1,12 @@
 ---
 # ============================================================
 #  MODELO DE PROJETO
-#  1. Copie este arquivo e renomeie (ex.: meu-app.md).
+#  1. Copie este arquivo para a pasta pt/ e renomeie (ex.: pt/meu-app.md).
 #     O nome do arquivo vira o endereço: /projetos/meu-app/
 #  2. Tire o "_" do começo do nome — arquivos com "_" são ignorados.
 #  3. Preencha os campos abaixo e escreva o texto embaixo do "---".
+#  4. Versão em inglês: copie o arquivo para en/ com o MESMO nome
+#     (en/meu-app.md) e traduza os textos → /en/projects/meu-app/
 # ============================================================
 
 titulo: Nome do projeto

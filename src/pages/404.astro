@@ -1,16 +1,23 @@
 ---
-/** Página mostrada quando alguém acessa um endereço que não existe. */
+/**
+ * Página mostrada quando alguém acessa um endereço que não existe.
+ * Como o visitante pode ter vindo de qualquer idioma, ela fala os dois.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JanelaRetro from '../components/ui/JanelaRetro.astro';
 ---
 
-<BaseLayout titulo="Página não encontrada">
+<BaseLayout lang="pt" urlOutroIdioma="/en/" titulo="404">
   <div class="erro">
     <JanelaRetro titulo="erro.exe" icone="ampulheta">
       <div class="erro__corpo">
         <p class="erro__codigo">404</p>
         <p>Essa página não existe (ou ainda está no forno).</p>
-        <a href="/">voltar para o início</a>
+        <p lang="en">This page doesn't exist (or it's still in the oven).</p>
+        <div class="erro__links">
+          <a href="/">voltar ao início</a>
+          <a href="/en/" lang="en">back to home</a>
+        </div>
       </div>
     </JanelaRetro>
   </div>
@@ -35,7 +42,11 @@ import JanelaRetro from '../components/ui/JanelaRetro.astro';
     font-size: 56px;
     color: var(--cor-destaque);
   }
-  .erro__corpo a {
+  .erro__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
     font-family: var(--fonte-terminal);
     font-size: 22px;
   }

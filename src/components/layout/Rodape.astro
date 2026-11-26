@@ -1,11 +1,19 @@
 ---
 /** Rodapé com o ano atualizado automaticamente. */
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
+
+interface Props {
+  lang: Idioma;
+}
+
 const ano = new Date().getFullYear();
+const t = textos(Astro.props.lang);
 ---
 
 <footer class="rodape container">
   <span>© {ano} Rafael</span>
-  <span class="rodape__assinatura">feito no Brasil, do zero ★</span>
+  <span class="rodape__assinatura">{t.rodape}</span>
 </footer>
 
 <style>

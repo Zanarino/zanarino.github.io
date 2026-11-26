@@ -4,7 +4,7 @@
  * Cada página só precisa preencher o miolo.
  *
  * Uso:
- *   <BaseLayout titulo="Nome da página" descricao="...">
+ *   <BaseLayout lang="pt" urlOutroIdioma="/en/" titulo="Nome da página">
  *     ...conteúdo...
  *   </BaseLayout>
  */
@@ -12,24 +12,34 @@ import '../styles/global.css';
 import Cabecalho from '../components/layout/Cabecalho.astro';
 import Rodape from '../components/layout/Rodape.astro';
 import { site } from '../data/site';
+import { CODIGO_HTML, outroIdioma, type Idioma } from '../i18n/idiomas';
 
 interface Props {
+  lang: Idioma;
+  /** Endereço desta mesma página no outro idioma */
+  urlOutroIdioma: string;
   titulo?: string;
   descricao?: string;
 }
 
-const { titulo, descricao = site.descricao } = Astro.props;
-const tituloCompleto = titulo ? `${titulo} — ${site.titulo}` : site.titulo;
+const { lang, urlOutroIdioma, titulo } = Astro.props;
+const textosSite = site.textos[lang];
+const descricao = Astro.props.descricao ?? textosSite.descricao;
+const tituloCompleto = titulo ? `${titulo} — ${textosSite.titulo}` : textosSite.titulo;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={CODIGO_HTML[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Diz ao Google que esta página existe também no outro idioma -->
+    <link rel="alternate" hreflang={CODIGO_HTML[lang]} href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" hreflang={CODIGO_HTML[outroIdioma(lang)]} href={new URL(urlOutroIdioma, Astro.site)} />
 
     <!-- Fontes do Google: Inter (texto), Space Grotesk (títulos), Silkscreen e VT323 (pixeladas) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,11 +50,11 @@ const tituloCompleto = titulo ? `${titulo} — ${site.titulo}` : site.titulo;
     />
   </head>
   <body>
-    <Cabecalho />
+    <Cabecalho lang={lang} urlOutroIdioma={urlOutroIdioma} />
     <main class="container conteudo">
       <slot />
     </main>
-    <Rodape />
+    <Rodape lang={lang} />
   </body>
 </html>
 

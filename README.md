@@ -27,20 +27,32 @@ Outros comandos:
 
 ## Tarefas do dia a dia
 
+### Idiomas
+
+O site tem duas versões: português em `/` e inglês em `/en/`. O botão PT / EN no topo troca entre elas.
+
+| O que traduzir | Onde fica |
+| --- | --- |
+| Menus, botões e rótulos | `src/i18n/interface.ts` |
+| Título do topo e bio | `src/data/site.ts` (em `textos.pt` e `textos.en`) |
+| Cada projeto | `src/content/projetos/pt/` e `src/content/projetos/en/`, com o mesmo nome de arquivo |
+
 ### Adicionar um projeto novo
 
 1. Vá em `src/content/projetos/`.
-2. Copie o arquivo `_modelo.md` e renomeie (ex.: `meu-app.md`).
+2. Copie o arquivo `_modelo.md` para a pasta `pt/` e renomeie (ex.: `pt/meu-app.md`).
    - O nome do arquivo vira o endereço da página: `/projetos/meu-app/`
    - **Tire o `_` do começo** — arquivos com `_` são ignorados.
 3. Preencha os campos (o modelo explica cada um) e escreva o texto do projeto embaixo do segundo `---`.
+4. Para a versão em inglês, copie o arquivo para `en/` com o **mesmo nome** e traduza os textos.
+   Sem o arquivo em `en/`, o projeto só aparece em português.
 
 Pronto: ele aparece na lista "Meus projetos" e ganha a própria página.
 Para aparecer também em "Em destaque", use `destaque: true`.
 
 ### Postar uma atualização no diário de bordo
 
-No arquivo do projeto, adicione um item em `diario`:
+No arquivo do projeto (nos dois idiomas), adicione um item em `diario`:
 
 ```yaml
 diario:
@@ -56,7 +68,7 @@ Troque o campo `status` para `pronto`, `construcao` ou `ideia`.
 
 ### Mudar textos, bio, e-mail e links
 
-Tudo fica em **`src/data/site.ts`**.
+Tudo fica em **`src/data/site.ts`**. Textos de botões e menus ficam em `src/i18n/interface.ts`.
 
 ### Colocar sua foto
 
@@ -83,16 +95,23 @@ Salve a imagem em `public/projetos/` e, no texto do projeto, escreva:
 ├── src/
 │   ├── content/
 │   │   └── projetos/          ★ UM ARQUIVO .md POR PROJETO (é aqui que você mais mexe)
+│   │       ├── pt/            Projetos em português
+│   │       ├── en/            Os mesmos projetos em inglês (mesmo nome de arquivo)
 │   │       └── _modelo.md     Modelo para copiar ao criar um projeto
 │   ├── content.config.ts      Regras dos campos de cada projeto (titulo, status...)
 │   │
 │   ├── data/
 │   │   └── site.ts            ★ Seus dados: bio, e-mail, links, textos do topo
 │   │
+│   ├── i18n/                  Tudo sobre idiomas
+│   │   ├── idiomas.ts         Lista de idiomas e como montar as URLs de cada um
+│   │   └── interface.ts       Textos de menus, botões e rótulos em PT e EN
+│   │
 │   ├── styles/
 │   │   └── global.css         ★ Cores, fontes e estilos gerais
 │   │
 │   ├── components/            Peças da página, separadas por onde aparecem
+│   │   ├── paginas/           Conteúdo completo de cada tipo de página (inicial, projeto), nos dois idiomas
 │   │   ├── layout/            Cabeçalho e rodapé (aparecem em todas as páginas)
 │   │   ├── home/              Seções da página inicial (topo, destaques, lista, sobre)
 │   │   └── ui/                Peças reaproveitáveis (ícone, janela retrô, etiqueta de status)
@@ -104,10 +123,12 @@ Salve a imagem em `public/projetos/` e, no texto do projeto, escreva:
 │   │   ├── projetos.ts        Buscar, ordenar e formatar projetos e datas
 │   │   └── icones.ts          Desenhos dos ícones em pixel art
 │   │
-│   └── pages/                 Cada arquivo aqui vira uma página do site
-│       ├── index.astro        Página inicial  →  /
-│       ├── 404.astro          Página de erro
-│       └── projetos/[id].astro  Página de cada projeto  →  /projetos/nome/
+│   └── pages/                 Cada arquivo aqui vira uma página do site (as "rotas")
+│       ├── index.astro                Página inicial em PT       →  /
+│       ├── projetos/[slug].astro      Página de cada projeto PT  →  /projetos/nome/
+│       ├── en/index.astro             Página inicial em EN       →  /en/
+│       ├── en/projects/[slug].astro   Página de cada projeto EN  →  /en/projects/nome/
+│       └── 404.astro                  Página de erro (bilíngue)
 │
 ├── astro.config.mjs           Configuração do Astro (endereço do site)
 └── package.json               Dependências e comandos

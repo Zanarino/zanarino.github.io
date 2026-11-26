@@ -1,27 +1,47 @@
 ---
 /**
- * Cabeçalho: logo (ícone de computador + "rafael/projetos") e menu.
- * Os links do menu apontam para seções da página inicial.
+ * Cabeçalho: logo (ícone de computador + "rafael/projetos"), menu
+ * e o botão PT / EN para trocar de idioma.
  */
 import PixelIcon from '../ui/PixelIcon.astro';
 import { site } from '../../data/site';
+import { textos } from '../../i18n/interface';
+import { urlInicio, type Idioma } from '../../i18n/idiomas';
 
-// Itens do menu: texto e para onde levam
+interface Props {
+  lang: Idioma;
+  /** Endereço desta mesma página no outro idioma (para o botão PT / EN) */
+  urlOutroIdioma: string;
+}
+
+const { lang, urlOutroIdioma } = Astro.props;
+const t = textos(lang);
+const inicio = urlInicio(lang);
+
+// Itens do menu: texto e para onde levam (seções da página inicial)
 const menu = [
-  { texto: 'Projetos', href: '/#projetos' },
-  { texto: 'Atualizações', href: '/#atualizacoes' },
-  { texto: 'Sobre', href: '/#sobre' },
+  { texto: t.menu.projetos, href: `${inicio}#projetos` },
+  { texto: t.menu.atualizacoes, href: `${inicio}#atualizacoes` },
+  { texto: t.menu.sobre, href: `${inicio}#sobre` },
 ];
 ---
 
 <header class="cabecalho container">
-  <a href="/" class="logo">
+  <a href={inicio} class="logo">
     <PixelIcon nome="computador" tamanho={30} />
-    <span>{site.logo.antes}<span class="logo__barra">/</span>{site.logo.depois}</span>
+    <span>{site.logoAntes}<span class="logo__barra">/</span>{t.logoDepois}</span>
   </a>
 
-  <nav aria-label="Principal" class="menu">
+  <nav aria-label={lang === 'pt' ? 'Principal' : 'Main'} class="menu">
     {menu.map((item) => <a href={item.href}>{item.texto}</a>)}
+
+    <!-- Botão de idioma: o idioma atual fica destacado -->
+    <a href={urlOutroIdioma} class="idioma" hreflang={lang === 'pt' ? 'en' : 'pt-BR'}>
+      <span class="so-leitor-de-tela">{t.trocarIdioma}</span>
+      <span aria-hidden="true" class:list={{ ativo: lang === 'pt' }}>PT</span>
+      <span aria-hidden="true">/</span>
+      <span aria-hidden="true" class:list={{ ativo: lang === 'en' }}>EN</span>
+    </a>
   </nav>
 </header>
 
@@ -52,6 +72,7 @@ const menu = [
   .menu {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 4px;
   }
   .menu a {
@@ -62,6 +83,23 @@ const menu = [
     font-weight: 500;
   }
   .menu a:hover {
+    color: var(--cor-destaque);
+  }
+
+  /* Botão PT / EN em fonte pixelada */
+  .menu .idioma {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 10px 12px;
+    font-family: var(--fonte-pixel);
+    font-size: 12px;
+    color: var(--cor-texto-fraco);
+    border: 1.5px solid var(--cor-borda-forte);
+    border-radius: 6px;
+    background: var(--cor-superficie);
+  }
+  .idioma .ativo {
     color: var(--cor-destaque);
   }
 </style>

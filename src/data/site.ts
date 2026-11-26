@@ -1,38 +1,49 @@
 /**
- * Informações gerais do site.
+ * Informações sobre você, num lugar só.
  *
- * Tudo que é "sobre você" fica aqui, num lugar só.
+ * - Dados que não mudam com o idioma (e-mail, links, foto) ficam no topo.
+ * - Textos que mudam com o idioma ficam em `textos.pt` e `textos.en`.
+ *
  * Mudou o e-mail, o LinkedIn ou a bio? Edite este arquivo e pronto.
  */
 
 export const site = {
-  // Aparece na aba do navegador e no Google
-  titulo: 'Rafael — Projetos',
-  descricao: 'Apps e ferramentas que estou construindo, principalmente na área da saúde.',
+  // Logo do cabeçalho: "rafael/projetos" (a segunda parte vem de src/i18n/interface.ts)
+  logoAntes: 'rafael',
 
-  // Logo do cabeçalho: "rafael/projetos"
-  logo: { antes: 'rafael', depois: 'projetos' },
+  // TODO: coloque sua foto em /public (ex.: /public/foto.jpg) e escreva '/foto.jpg' aqui.
+  foto: '',
 
-  // Topo da página inicial
-  hero: {
-    titulo: 'Coisas que estou construindo',
-    texto:
-      'Trabalho na área da saúde e programo ferramentas para resolver problemas reais. Aqui ficam os apps prontos e os que ainda estão no forno.',
-  },
-
-  // Seção "Quem faz"
-  sobre: {
-    // TODO: complete com 2 ou 3 frases sobre a sua trajetória.
-    texto: 'Sou o Rafael. Venho da saúde e programo para resolver problemas que vejo de perto.',
-    // TODO: coloque sua foto em /public (ex.: /public/foto.jpg) e escreva '/foto.jpg' aqui.
-    foto: '',
-  },
-
-  // Links de contato (aparecem na seção "Quem faz")
   // TODO: troque pelos seus endereços reais.
   contato: {
     email: 'seu-email@exemplo.com',
     github: 'https://github.com/',
     linkedin: 'https://www.linkedin.com/',
+  },
+
+  textos: {
+    pt: {
+      // Aparece na aba do navegador e no Google
+      titulo: 'Rafael — Projetos',
+      descricao: 'Apps e ferramentas que estou construindo, principalmente na área da saúde.',
+      hero: {
+        titulo: 'Coisas que estou construindo',
+        texto:
+          'Trabalho na área da saúde e programo ferramentas para resolver problemas reais. Aqui ficam os apps prontos e os que ainda estão no forno.',
+      },
+      // TODO: complete com 2 ou 3 frases sobre a sua trajetória.
+      sobre: 'Sou o Rafael. Venho da saúde e programo para resolver problemas que vejo de perto.',
+    },
+    en: {
+      titulo: 'Rafael — Projects',
+      descricao: 'Apps and tools I am building, mostly in healthcare.',
+      hero: {
+        titulo: 'Things I’m building',
+        texto:
+          'I work in healthcare and build software to solve real problems. Here you’ll find the apps that are done and the ones still in the oven.',
+      },
+      // TODO: complete with 2 or 3 sentences about your background.
+      sobre: 'I’m Rafael. I come from healthcare, and I write code to solve problems I see up close.',
+    },
   },
 };

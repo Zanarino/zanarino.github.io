@@ -1,21 +1,6 @@
 ---
-/**
- * Página inicial. Ela só monta as seções, na ordem em que aparecem.
- * Para mudar a ordem, troque as linhas de lugar.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import Destaques from '../components/home/Destaques.astro';
-import ListaProjetos from '../components/home/ListaProjetos.astro';
-import Sobre from '../components/home/Sobre.astro';
-import { buscarProjetos } from '../lib/projetos';
-
-const projetos = await buscarProjetos();
+/** Página inicial em português → /  (o conteúdo fica em PaginaInicial.astro) */
+import PaginaInicial from '../components/paginas/PaginaInicial.astro';
 ---
 
-<BaseLayout>
-  <Hero projetos={projetos} />
-  <Destaques projetos={projetos} />
-  <ListaProjetos projetos={projetos} />
-  <Sobre />
-</BaseLayout>
+<PaginaInicial lang="pt" />

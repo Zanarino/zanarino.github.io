@@ -1,0 +1,16 @@
+---
+/**
+ * Páginas dos projetos em inglês → /en/projects/praevius/ ...
+ * Mesma lógica de src/pages/projetos/[slug].astro, com os arquivos de
+ * src/content/projetos/en/.
+ */
+import PaginaProjeto from '../../../components/paginas/PaginaProjeto.astro';
+import { buscarProjetos, slugDe } from '../../../lib/projetos';
+
+export async function getStaticPaths() {
+  const projetos = await buscarProjetos('en');
+  return projetos.map((projeto) => ({ params: { slug: slugDe(projeto) }, props: { projeto } }));
+}
+---
+
+<PaginaProjeto projeto={Astro.props.projeto} lang="en" />

@@ -1,0 +1,17 @@
+---
+/**
+ * Páginas dos projetos em português → /projetos/praevius/ ...
+ * Os colchetes no nome do arquivo ([slug]) dizem ao Astro que esta é
+ * uma rota dinâmica: ele cria uma página para cada projeto.
+ */
+import PaginaProjeto from '../../components/paginas/PaginaProjeto.astro';
+import { buscarProjetos, slugDe } from '../../lib/projetos';
+
+// Lista as páginas que o Astro deve gerar: uma por projeto em português
+export async function getStaticPaths() {
+  const projetos = await buscarProjetos('pt');
+  return projetos.map((projeto) => ({ params: { slug: slugDe(projeto) }, props: { projeto } }));
+}
+---
+
+<PaginaProjeto projeto={Astro.props.projeto} lang="pt" />

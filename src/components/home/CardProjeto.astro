@@ -6,14 +6,18 @@
 import PixelIcon from '../ui/PixelIcon.astro';
 import StatusBadge from '../ui/StatusBadge.astro';
 import { FUNDOS } from '../../lib/icones';
-import type { Projeto } from '../../lib/projetos';
+import { textos } from '../../i18n/interface';
+import { urlProjeto, type Idioma } from '../../i18n/idiomas';
+import { slugDe, type Projeto } from '../../lib/projetos';
 
 interface Props {
   projeto: Projeto;
+  lang: Idioma;
 }
 
-const { projeto } = Astro.props;
+const { projeto, lang } = Astro.props;
 const { titulo, descricao, status, icone } = projeto.data;
+const t = textos(lang);
 ---
 
 <article class="card">
@@ -22,11 +26,11 @@ const { titulo, descricao, status, icone } = projeto.data;
   </div>
   <div class="card__topo">
     <h3>{titulo}</h3>
-    <StatusBadge status={status} />
+    <StatusBadge status={status} lang={lang} />
   </div>
   <p class="card__descricao">{descricao}</p>
-  <a class="card__link" href={`/projetos/${projeto.id}/`}>
-    Ver projeto <span aria-hidden="true">→</span><span class="so-leitor-de-tela">: {titulo}</span>
+  <a class="card__link" href={urlProjeto(lang, slugDe(projeto))}>
+    {t.verProjeto} <span aria-hidden="true">→</span><span class="so-leitor-de-tela">: {titulo}</span>
   </a>
 </article>
 

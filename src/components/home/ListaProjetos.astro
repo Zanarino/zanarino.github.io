@@ -11,25 +11,32 @@ import JanelaRetro from '../ui/JanelaRetro.astro';
 import PixelIcon from '../ui/PixelIcon.astro';
 import StatusBadge from '../ui/StatusBadge.astro';
 import { FUNDOS } from '../../lib/icones';
-import { FILTROS, type Projeto } from '../../lib/projetos';
+import { textos } from '../../i18n/interface';
+import { urlProjeto, type Idioma } from '../../i18n/idiomas';
+import { slugDe, type Projeto } from '../../lib/projetos';
 
 interface Props {
   projetos: Projeto[];
+  lang: Idioma;
 }
 
-const { projetos } = Astro.props;
+const { projetos, lang } = Astro.props;
+const t = textos(lang);
+
+// Botões de filtro, na ordem em que aparecem
+const FILTROS = ['todos', 'pronto', 'construcao', 'ideia'] as const;
 
 // Quantos projetos existem em cada filtro (o número ao lado do botão)
 const contar = (id: string) =>
   id === 'todos' ? projetos.length : projetos.filter((p) => p.data.status === id).length;
 ---
 
-<JanelaRetro titulo="Meus projetos" icone="pasta" id="projetos">
-  <div class="filtros" role="group" aria-label="Filtrar projetos">
+<JanelaRetro titulo={t.janelaProjetos} icone="pasta" id="projetos">
+  <div class="filtros" role="group" aria-label={t.filtrarProjetos}>
     {
       FILTROS.map((filtro) => (
-        <button type="button" data-filtro={filtro.id} aria-pressed={filtro.id === 'todos' ? 'true' : 'false'}>
-          {filtro.rotulo} <span class="filtros__contagem">{contar(filtro.id)}</span>
+        <button type="button" data-filtro={filtro} aria-pressed={filtro === 'todos' ? 'true' : 'false'}>
+          {t.filtros[filtro]} <span class="filtros__contagem">{contar(filtro)}</span>
         </button>
       ))
     }
@@ -39,7 +46,7 @@ const contar = (id: string) =>
     {
       projetos.map((projeto) => (
         <li data-status={projeto.data.status}>
-          <a href={`/projetos/${projeto.id}/`} class="linha">
+          <a href={urlProjeto(lang, slugDe(projeto))} class="linha">
             <span class="linha__icone" style={`background: ${FUNDOS[projeto.data.icone]}`}>
               <PixelIcon nome={projeto.data.icone} tamanho={26} />
             </span>
@@ -48,7 +55,7 @@ const contar = (id: string) =>
               <span>{projeto.data.resumo}</span>
             </span>
             <span class="linha__tags">{projeto.data.tags.join(' · ')}</span>
-            <StatusBadge status={projeto.data.status} />
+            <StatusBadge status={projeto.data.status} lang={lang} />
           </a>
         </li>
       ))
@@ -58,7 +65,7 @@ const contar = (id: string) =>
   <!-- Aparece quando o filtro escolhido não tem nenhum projeto -->
   <div class="vazio" data-vazio hidden>
     <PixelIcon nome="ampulheta" tamanho={40} />
-    <span>nada aqui ainda... em breve</span>
+    <span>{t.nadaAqui}</span>
   </div>
 </JanelaRetro>
 

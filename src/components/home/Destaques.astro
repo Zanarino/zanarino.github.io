@@ -3,22 +3,26 @@
  * Seção "Em destaque": cards dos projetos com `destaque: true`.
  */
 import CardProjeto from './CardProjeto.astro';
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
 import type { Projeto } from '../../lib/projetos';
 
 interface Props {
   projetos: Projeto[];
+  lang: Idioma;
 }
 
-const destaques = Astro.props.projetos.filter((p) => p.data.destaque);
+const { projetos, lang } = Astro.props;
+const destaques = projetos.filter((p) => p.data.destaque);
 ---
 
 {
   destaques.length > 0 && (
     <section class="destaques" aria-labelledby="titulo-destaques">
-      <h2 id="titulo-destaques">Em destaque</h2>
+      <h2 id="titulo-destaques">{textos(lang).emDestaque}</h2>
       <div class="destaques__grade">
         {destaques.map((projeto) => (
-          <CardProjeto projeto={projeto} />
+          <CardProjeto projeto={projeto} lang={lang} />
         ))}
       </div>
     </section>

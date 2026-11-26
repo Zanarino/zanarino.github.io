@@ -4,8 +4,17 @@
  * Textos e links ficam em src/data/site.ts.
  */
 import { site } from '../../data/site';
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
 
-const { sobre, contato } = site;
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const t = textos(lang);
+const { foto, contato } = site;
+const bio = site.textos[lang].sobre;
 
 const links = [
   { texto: 'github', href: contato.github },
@@ -16,16 +25,16 @@ const links = [
 
 <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
   {
-    sobre.foto ? (
-      <img class="sobre__foto" src={sobre.foto} alt="Foto do Rafael" width="140" height="140" />
+    foto ? (
+      <img class="sobre__foto" src={foto} alt={t.fotoAlt} width="140" height="140" />
     ) : (
-      <div class="sobre__foto sobre__foto--vazia" aria-hidden="true">[sua foto]</div>
+      <div class="sobre__foto sobre__foto--vazia" aria-hidden="true">{t.suaFoto}</div>
     )
   }
 
   <div class="sobre__texto">
-    <h2 id="titulo-sobre">Quem faz</h2>
-    <p>{sobre.texto}</p>
+    <h2 id="titulo-sobre">{t.quemFaz}</h2>
+    <p>{bio}</p>
     <div class="sobre__links">
       {links.map((link) => <a href={link.href}>{link.texto}</a>)}
     </div>

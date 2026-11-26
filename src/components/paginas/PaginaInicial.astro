@@ -1,0 +1,30 @@
+---
+/**
+ * Conteúdo da página inicial, igual nos dois idiomas.
+ * As rotas src/pages/index.astro (pt) e src/pages/en/index.astro (en)
+ * só chamam este componente com o idioma certo.
+ *
+ * Para mudar a ordem das seções, troque as linhas de lugar.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../home/Hero.astro';
+import Destaques from '../home/Destaques.astro';
+import ListaProjetos from '../home/ListaProjetos.astro';
+import Sobre from '../home/Sobre.astro';
+import { outroIdioma, urlInicio, type Idioma } from '../../i18n/idiomas';
+import { buscarProjetos } from '../../lib/projetos';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const projetos = await buscarProjetos(lang);
+---
+
+<BaseLayout lang={lang} urlOutroIdioma={urlInicio(outroIdioma(lang))}>
+  <Hero projetos={projetos} lang={lang} />
+  <Destaques projetos={projetos} lang={lang} />
+  <ListaProjetos projetos={projetos} lang={lang} />
+  <Sobre lang={lang} />
+</BaseLayout>

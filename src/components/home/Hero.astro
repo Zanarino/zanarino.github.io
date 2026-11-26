@@ -8,26 +8,33 @@
 import BarraCarregamento from './BarraCarregamento.astro';
 import Atualizacoes from './Atualizacoes.astro';
 import { site } from '../../data/site';
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
 import type { Projeto } from '../../lib/projetos';
 
 interface Props {
   projetos: Projeto[];
+  lang: Idioma;
 }
+
+const { projetos, lang } = Astro.props;
+const t = textos(lang);
+const { hero } = site.textos[lang];
 ---
 
 <section class="hero">
   <div class="hero__texto">
-    <BarraCarregamento />
-    <h1>{site.hero.titulo}<span class="hero__cursor cursor-piscando">_</span></h1>
-    <p class="hero__descricao">{site.hero.texto}</p>
+    <BarraCarregamento lang={lang} />
+    <h1>{hero.titulo}<span class="hero__cursor cursor-piscando" aria-hidden="true">_</span></h1>
+    <p class="hero__descricao">{hero.texto}</p>
     <div class="hero__botoes">
-      <a href="#projetos" class="botao botao--escuro">Ver projetos</a>
-      <a href={`mailto:${site.contato.email}`} class="botao botao--claro">Falar comigo</a>
+      <a href="#projetos" class="botao botao--escuro">{t.verProjetos}</a>
+      <a href={`mailto:${site.contato.email}`} class="botao botao--claro">{t.falarComigo}</a>
     </div>
   </div>
 
   <div class="hero__janela">
-    <Atualizacoes projetos={Astro.props.projetos} />
+    <Atualizacoes projetos={projetos} lang={lang} />
   </div>
 </section>
 

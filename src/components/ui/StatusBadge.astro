@@ -1,18 +1,22 @@
 ---
 /**
- * Etiqueta de status: "pronto", "em construção" ou "ideia".
+ * Etiqueta de status: "pronto", "em construção" ou "ideia" (ou em inglês).
  * As cores ficam em src/styles/global.css (--status-...).
+ * Os textos ficam em src/i18n/interface.ts.
  */
-import { ROTULO_STATUS, type Status } from '../../lib/projetos';
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
+import type { Status } from '../../lib/projetos';
 
 interface Props {
   status: Status;
+  lang: Idioma;
 }
 
-const { status } = Astro.props;
+const { status, lang } = Astro.props;
 ---
 
-<span class:list={['status', `status--${status}`]}>{ROTULO_STATUS[status]}</span>
+<span class:list={['status', `status--${status}`]}>{textos(lang).status[status]}</span>
 
 <style>
   .status {

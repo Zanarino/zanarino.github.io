@@ -5,12 +5,23 @@
  * A barra enche sozinha ao abrir a página e termina em
  * "projetos carregados". Sem JavaScript (ou para quem prefere menos
  * animação), já aparece completa.
+ *
+ * Os textos dos dois estados vão nos atributos data-* para o script
+ * (que roda no navegador) usar o idioma certo.
  */
+import { textos } from '../../i18n/interface';
+import type { Idioma } from '../../i18n/idiomas';
+
+interface Props {
+  lang: Idioma;
+}
+
+const t = textos(Astro.props.lang);
 const BLOCOS = 10; // quantos quadradinhos a barra tem
 ---
 
-<p class="carregando" data-barra-carregamento>
-  &gt; <span data-texto>projetos carregados</span>{' '}
+<p class="carregando" data-barra-carregamento data-texto-carregando={t.carregando} data-texto-carregado={t.carregado}>
+  &gt; <span data-texto>{t.carregado}</span>{' '}
   <span class="carregando__barra"><span data-barra>{'█'.repeat(BLOCOS)}</span>{' '}<span data-porcentagem>100</span>%</span>
 </p>
 
@@ -26,12 +37,13 @@ const BLOCOS = 10; // quantos quadradinhos a barra tem
     const texto = el.querySelector('[data-texto]')!;
     const barra = el.querySelector('[data-barra]')!;
     const porcentagem = el.querySelector('[data-porcentagem]')!;
+    const { textoCarregando, textoCarregado } = el.dataset;
 
     let passo = 0;
     const desenhar = () => {
       barra.textContent = '█'.repeat(passo) + '░'.repeat(BLOCOS - passo);
       porcentagem.textContent = String(passo * 10);
-      texto.textContent = passo >= BLOCOS ? 'projetos carregados' : 'carregando projetos...';
+      texto.textContent = (passo >= BLOCOS ? textoCarregado : textoCarregando) ?? '';
     };
 
     desenhar();

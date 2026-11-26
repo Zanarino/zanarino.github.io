@@ -1,40 +1,46 @@
 ---
 /**
- * Página de cada projeto (ex.: /projetos/praevius/).
+ * Conteúdo da página de um projeto, igual nos dois idiomas.
+ * As rotas src/pages/projetos/[slug].astro (pt) e
+ * src/pages/en/projects/[slug].astro (en) só chamam este componente.
  *
- * O Astro cria uma página para cada arquivo em src/content/projetos/
- * automaticamente. O texto abaixo dos "---" no arquivo do projeto vira
- * o corpo desta página.
+ * O texto escrito abaixo dos "---" no arquivo .md do projeto vira o
+ * corpo desta página (é o <Content /> lá embaixo).
  */
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import JanelaRetro from '../../components/ui/JanelaRetro.astro';
-import PixelIcon from '../../components/ui/PixelIcon.astro';
-import StatusBadge from '../../components/ui/StatusBadge.astro';
+import JanelaRetro from '../ui/JanelaRetro.astro';
+import PixelIcon from '../ui/PixelIcon.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
 import { FUNDOS } from '../../lib/icones';
-import { buscarProjetos, formatarData, type Projeto } from '../../lib/projetos';
-
-// Diz ao Astro quais páginas criar: uma por projeto
-export async function getStaticPaths() {
-  const projetos = await buscarProjetos();
-  return projetos.map((projeto) => ({ params: { id: projeto.id }, props: { projeto } }));
-}
+import { textos } from '../../i18n/interface';
+import { outroIdioma, urlInicio, urlProjeto, type Idioma } from '../../i18n/idiomas';
+import { buscarProjetos, formatarData, slugDe, type Projeto } from '../../lib/projetos';
 
 interface Props {
   projeto: Projeto;
+  lang: Idioma;
 }
 
-const { projeto } = Astro.props;
+const { projeto, lang } = Astro.props;
+const t = textos(lang);
 const { titulo, descricao, status, icone, tags, links, diario } = projeto.data;
 const { Content } = await render(projeto);
 
 // Diário do mais recente para o mais antigo
 const diarioOrdenado = [...diario].sort((a, b) => b.data.getTime() - a.data.getTime());
+
+// Botão PT / EN: leva à tradução deste projeto, se ela existir;
+// se não existir, leva à página inicial do outro idioma.
+const slug = slugDe(projeto);
+const outro = outroIdioma(lang);
+const temTraducao = (await buscarProjetos(outro)).some((p) => slugDe(p) === slug);
+const urlOutroIdioma = temTraducao ? urlProjeto(outro, slug) : urlInicio(outro);
 ---
 
-<BaseLayout titulo={titulo} descricao={descricao}>
+<BaseLayout lang={lang} urlOutroIdioma={urlOutroIdioma} titulo={titulo} descricao={descricao}>
   <article class="projeto">
-    <a href="/#projetos" class="voltar">← todos os projetos</a>
+    <a href={`${urlInicio(lang)}#projetos`} class="voltar">{t.voltar}</a>
 
     <!-- Cabeçalho do projeto -->
     <header class="projeto__topo">
@@ -42,15 +48,15 @@ const diarioOrdenado = [...diario].sort((a, b) => b.data.getTime() - a.data.getT
         <PixelIcon nome={icone} tamanho={72} />
       </span>
       <div class="projeto__info">
-        <StatusBadge status={status} />
+        <StatusBadge status={status} lang={lang} />
         <h1>{titulo}</h1>
         <p class="projeto__descricao">{descricao}</p>
         {tags.length > 0 && <p class="projeto__tags">{tags.join(' · ')}</p>}
         {
           (links.site || links.codigo) && (
             <div class="projeto__links">
-              {links.site && <a href={links.site}>abrir o app</a>}
-              {links.codigo && <a href={links.codigo}>ver o código</a>}
+              {links.site && <a href={links.site}>{t.abrirApp}</a>}
+              {links.codigo && <a href={links.codigo}>{t.verCodigo}</a>}
             </div>
           )
         }
@@ -65,16 +71,16 @@ const diarioOrdenado = [...diario].sort((a, b) => b.data.getTime() - a.data.getT
 
       <!-- Diário de bordo deste projeto -->
       <aside class="projeto__diario">
-        <JanelaRetro titulo="diario.txt" icone="notas" rotulo="Diário de bordo">
+        <JanelaRetro titulo={lang === "pt" ? "diario.txt" : "devlog.txt"} icone="notas" rotulo={t.diario}>
           <ol class="log">
             {
               diarioOrdenado.map((item) => (
                 <li>
-                  <span class="log__data">[{formatarData(item.data, true)}]</span> {item.texto}
+                  <span class="log__data">[{formatarData(item.data, lang, true)}]</span> {item.texto}
                 </li>
               ))
             }
-            {diarioOrdenado.length === 0 && <li class="log__vazio">nenhuma atualização ainda</li>}
+            {diarioOrdenado.length === 0 && <li class="log__vazio">{t.semAtualizacoes}</li>}
           </ol>
         </JanelaRetro>
       </aside>
