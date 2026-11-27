@@ -27,7 +27,7 @@ export const site = {
       titulo: 'Rafael — Projetos',
       descricao: 'Apps e ferramentas que estou construindo, principalmente na área da saúde.',
       hero: {
-        titulo: 'Sejam Bem-vindos ao meu computador!',
+        titulo: 'C:/Meu Computador/',
         texto:
           'Trabalho na área da saúde, sou Fisioterapeuta e programo ferramentas para resolver problemas reais, por isso sintam-se como se estivessem em Meu Computador. Aqui ficam os apps prontos e os que ainda estão no forno.',
       },
@@ -38,7 +38,7 @@ export const site = {
       titulo: 'Rafael — Projects',
       descricao: 'Apps and tools I am building, mostly in healthcare.',
       hero: {
-        titulo: 'Welcome to my computer!',
+        titulo: 'C:/My Computer/',
         texto:
           'I work in healthcare as a Physical Therapist and I code tools to solve real-world problems — so make yourselves at home on My Computer. Here you will find my finished apps along with the ones still in the oven.',
       },
