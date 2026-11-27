@@ -29,7 +29,7 @@ export const site = {
       hero: {
         titulo: 'C:/Meu Computador/',
         texto:
-          'Trabalho na área da saúde, sou Fisioterapeuta e programo ferramentas para resolver problemas reais, por isso sintam-se como se estivessem em Meu Computador. Aqui ficam os apps prontos e os que ainda estão no forno.',
+          'Sou programador e Fisioterapeuta e desenvolvo ferramentas para resolver problemas reais na área da saúde. Sintam-se em casa no Meu Computador. Aqui ficam os apps prontos e outras ideias ainda em desenvolvimento.',
       },
       // TODO: complete com 2 ou 3 frases sobre a sua trajetória.
       sobre: 'Sou o Rafael. Venho da saúde e programo para resolver problemas que vejo de perto.',
@@ -40,7 +40,7 @@ export const site = {
       hero: {
         titulo: 'C:/My Computer/',
         texto:
-          'I work in healthcare as a Physical Therapist and I code tools to solve real-world problems — so make yourselves at home on My Computer. Here you will find my finished apps along with the ones still in the oven.',
+          'I’m a programmer and physiotherapist, building tools that solve real problems in healthcare. Make yourself at home in My Computer. Here you’ll find finished apps and other ideas still in progress.',
       },
       // TODO: complete with 2 or 3 sentences about your background.
       sobre: 'I’m Rafael. I come from healthcare, and I write code to solve problems I see up close.',
