@@ -1,0 +1,39 @@
+# Publica o site no GitHub Pages a cada push na branch main.
+# Roda nos servidores do GitHub: instala as dependências, faz o build
+# (npm run build) e publica a pasta dist/.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]   # roda a cada push na main
+  workflow_dispatch:   # também permite rodar manualmente pela aba Actions
+
+# Permissões que o robô precisa para publicar no Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  # 1ª etapa: gerar o site
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+      - name: Instalar dependências e fazer o build do Astro
+        uses: withastro/action@v3
+        with:
+          node-version: 22   # mesma versão de Node que o projeto usa
+
+  # 2ª etapa: publicar o que foi gerado (só roda se o build der certo)
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
