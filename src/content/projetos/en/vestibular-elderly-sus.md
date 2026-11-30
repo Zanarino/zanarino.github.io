@@ -5,7 +5,7 @@ descricao: A Python analysis of Brazil's public health microdata showing that di
 status: pronto
 destaque: true
 ordem: 0
-icone: notas
+icone: cerebro
 tags: [Data, Python, Healthcare]
 links:
   codigo: https://github.com/Zanarino/vestibular-elderly-sus

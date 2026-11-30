@@ -9,7 +9,7 @@
  * Depois é só usar `icone: novo-nome` no arquivo do projeto.
  */
 
-export const ICONES = ['computador', 'monitor', 'lupa', 'globo', 'pasta', 'notas', 'ampulheta'] as const;
+export const ICONES = ['computador', 'monitor', 'lupa', 'globo', 'pasta', 'notas', 'ampulheta', 'cerebro'] as const;
 
 export type NomeIcone = (typeof ICONES)[number];
 
@@ -22,6 +22,7 @@ export const FUNDOS: Record<NomeIcone, string> = {
   pasta: '#FFF6DB',
   notas: '#F1F1F4',
   ampulheta: '#F1F1F4',
+  cerebro: '#FFE9F1',
 };
 
 // Desenhos (só o conteúdo de dentro da tag <svg>)
@@ -55,4 +56,9 @@ export const DESENHOS: Record<NomeIcone, string> = {
   ampulheta: `
     <path d="M3 1h10v2l-4 5 4 5v2H3v-2l4-5-4-5z" fill="#fff" stroke="#111114" stroke-width=".8"/>
     <path d="M6 12h4v2H6z M7 5h2v1H7z" fill="#111114"/>`,
+  cerebro: `
+    <path d="M4 2h8v1H4z M2 3h12v1H2z M1 4h14v7H1z M2 11h12v1H2z M4 12h5v1H4z M9 12h3v3H9z" fill="#111114"/>
+    <path d="M4 3h8v1H4z M2 4h12v7H2z M5 11h4v1H5z M10 11h1v3h-1z" fill="#F7A8C4"/>
+    <path d="M8 4h1v3H8z M4 7h3v1H4z M10 8h3v1h-3z M6 9h1v1H6z M11 5h1v2h-1z" fill="#D9668F"/>
+    <path d="M4 4h2v1H4z" fill="#FFD9E6"/>`,
 };

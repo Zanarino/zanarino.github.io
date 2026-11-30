@@ -5,7 +5,7 @@ descricao: Uma análise em Python dos microdados do SUS, que mostra que a tontur
 status: pronto
 destaque: true
 ordem: 0
-icone: notas
+icone: cerebro
 tags: [Dados, Python, Saúde]
 links:
   codigo: https://github.com/Zanarino/vestibular-elderly-sus
