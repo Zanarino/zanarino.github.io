@@ -4,7 +4,7 @@ resumo: Portfólio pessoal feito do zero
 descricao: Meu portfólio, feito do zero, com diário de bordo de cada projeto.
 status: construcao
 destaque: true
-ordem: 3
+ordem: 4
 icone: globo
 tags: [Astro, HTML, CSS]
 diario:

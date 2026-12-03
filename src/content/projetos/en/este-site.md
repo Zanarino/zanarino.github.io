@@ -4,7 +4,7 @@ resumo: Personal portfolio built from scratch
 descricao: My portfolio, built from scratch, with a dev log for each project.
 status: construcao
 destaque: true
-ordem: 3
+ordem: 4
 icone: globo
 tags: [Astro, HTML, CSS]
 diario:
