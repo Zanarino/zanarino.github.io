@@ -30,6 +30,8 @@ A restricted-access web platform built for physical therapy professionals:
 4. **Content that is easy to update.** Maneuvers and protocols live in simple files. Adding a new maneuver means adding one entry, with no database.
 5. **Flexibility.** It can be used for any profession and by any teacher who wants to restrict or guide their students, protecting the course content according to each student's level of knowledge or progress in the course.
 
+![Balance Cursos home page: sign in or request practitioner access](/projetos/balance-cursos-landing.jpg)
+
 ## What I learned
 
 - **Permissions must be read fresh.** Who is approved is cached in the login session for a while. So the access check reads the up-to-date account, and an approval takes effect right away.

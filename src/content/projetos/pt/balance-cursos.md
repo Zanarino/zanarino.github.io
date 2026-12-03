@@ -30,6 +30,8 @@ Uma plataforma web de acesso restrito, pensada para profissionais de fisioterapi
 4. **Conteúdo fácil de atualizar.** Manobras e protocolos ficam em arquivos simples. Para incluir uma manobra nova, basta acrescentar um item, sem banco de dados.
 5. **Flexibilidade.** Pode ser usado para qualquer profissão e qualquer professor que queira restringir ou orientar seus alunos, protegendo o conteúdo do curso de acordo com nível de conhecimento ou avanço no curso.
 
+![Página inicial do Balance Cursos: entrar na conta ou pedir acesso como profissional](/projetos/balance-cursos-landing.jpg)
+
 ## O que aprendi
 
 - **A permissão precisa ser lida na hora.** A informação de quem está aprovado fica guardada no login por um tempo. Por isso a checagem de acesso consulta o cadastro atualizado, e uma aprovação vale logo em seguida.
